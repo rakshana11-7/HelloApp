@@ -4,18 +4,10 @@ package org.example;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        StringBuilder nameBuilder = new StringBuilder();
+        String names = (args.length == 0)
+                ? "World"
+                : String.join(", ", args);
 
-        if (args.length == 0) {
-            nameBuilder.append("World");
-        } else {
-            for (String name : args) {
-                nameBuilder.append(name).append(", ");
-            }
-
-            nameBuilder.setLength(nameBuilder.length() - 2);
-        }
-
-        System.out.println("Hello, " + nameBuilder + "!");
+        System.out.println("Hello, " + names + "!");
     }
 }
