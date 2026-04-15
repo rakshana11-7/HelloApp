@@ -3,19 +3,20 @@ package org.example;
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
-    public static void main(String[] args) {
-        StringBuilder names = new StringBuilder();
+    public StringBuilder names = new StringBuilder();
 
-        if (args.length > 0) {
-            for (int i = 0; i < args.length; i++) {
-                names.append(args[i]);
+        if (args.length == 0) {
+            names.append("World");
+        } else {
+            boolean first = true;
 
-                if (i < args.length - 1) {
+            for (String name : args) {
+                if (!first) {
                     names.append(", ");
                 }
+                names.append(name);
+                first = false;
             }
-        } else {
-            names.append("World");
         }
 
         System.out.println("Hello, " + names + "!");
